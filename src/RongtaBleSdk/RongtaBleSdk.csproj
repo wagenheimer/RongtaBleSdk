@@ -5,6 +5,8 @@
          the workload's reference assemblies, which install on any OS. CI therefore builds and packs
          these TFMs on a Windows runner (see .github/workflows/publish.yml). -->
     <TargetFrameworks>net10.0-android;net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
+    <!-- net11.0 is opt-in (CelmiNet11=true, property or environment variable) so SDK 10 machines keep building. -->
+    <TargetFrameworks Condition="'$(CelmiNet11)' == 'true'">$(TargetFrameworks);net11.0-android;net11.0-ios;net11.0-maccatalyst</TargetFrameworks>
     <UseMaui>true</UseMaui>
     <SingleProject>false</SingleProject>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -26,8 +28,14 @@
     <Version>0.3.0</Version>
   </PropertyGroup>
 
+  <!-- Shiny 7 only targets .NET 11; Shiny 6 stays on .NET 10. -->
+  <PropertyGroup>
+    <ShinyVersion>6.5.2</ShinyVersion>
+    <ShinyVersion Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">7.3.2</ShinyVersion>
+  </PropertyGroup>
+
   <ItemGroup>
-    <PackageReference Include="Shiny.BluetoothLE" Version="6.5.2" />
+    <PackageReference Include="Shiny.BluetoothLE" Version="$(ShinyVersion)" />
     <PackageReference Include="SkiaSharp" Version="4.153.1" />
   </ItemGroup>
 
