@@ -251,7 +251,7 @@ It scans for 15s, connects to the first device whose name contains `RPP`/`RONGTA
 
 - ✅ Tested printing in **CPCL**. ❌ TSPL/ESC/ZPL not tested in this project (the RPP30 supports all four, switchable from the physical menu).
 - Tested on **a single physical unit** only (device name `RPP30-C860`). Contributions confirming/correcting UUIDs on other batches are welcome.
-- **iOS**: the API is abstracted by Shiny.BluetoothLE and the package builds and ships for `net10.0-ios`/`net10.0-maccatalyst`, but the BLE flow itself hasn't been validated on a real iPhone/Mac yet.
+- **iOS**: the API is abstracted by Shiny.BluetoothLE and the package builds and ships for `net11.0-ios`/`net11.0-maccatalyst`, but the BLE flow itself hasn't been validated on a real iPhone/Mac yet.
 - Diacritics are stripped and CPCL is sent as ASCII — good enough for Latin-script labels, but the printer's own codepage settings (`CP850`/`CP1252`/etc) aren't configurable from the SDK yet.
 
 ## 📦 Releasing

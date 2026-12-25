@@ -4,9 +4,9 @@
     <!-- Building a *library* (not an app) for iOS/MacCatalyst does not require a Mac/Xcode — only
          the workload's reference assemblies, which install on any OS. CI therefore builds and packs
          these TFMs on a Windows runner (see .github/workflows/publish.yml). -->
-    <TargetFrameworks>net10.0-android;net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
-    <!-- net11.0 is opt-in (CelmiNet11=true, property or environment variable) so SDK 10 machines keep building. -->
-    <TargetFrameworks Condition="'$(CelmiNet11)' == 'true'">$(TargetFrameworks);net11.0-android;net11.0-ios;net11.0-maccatalyst</TargetFrameworks>
+    <TargetFrameworks>net11.0-android;net11.0-ios;net11.0-maccatalyst</TargetFrameworks>
+    <!-- net10.0 is opt-in (CelmiNet10=true, property or environment variable), for apps not migrated yet. -->
+    <TargetFrameworks Condition="'$(CelmiNet10)' == 'true'">$(TargetFrameworks);net10.0-android;net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
     <UseMaui>true</UseMaui>
     <SingleProject>false</SingleProject>
     <ImplicitUsings>enable</ImplicitUsings>

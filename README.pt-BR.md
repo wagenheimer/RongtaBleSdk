@@ -274,7 +274,7 @@ Ela escaneia por 15s, conecta no primeiro dispositivo com nome contendo `RPP`/`R
 
 - ✅ Testado imprimindo em **CPCL**. ❌ TSPL/ESC/ZPL não testados neste projeto (a RPP30 suporta os quatro, configurável no menu físico).
 - Testado apenas em **uma unidade física** (nome `RPP30-C860`). Contribuições confirmando/corrigindo UUIDs em outros lotes são bem-vindas.
-- **iOS**: a API é abstraída pelo Shiny.BluetoothLE e o pacote compila e é publicado para `net10.0-ios`/`net10.0-maccatalyst`, mas o fluxo BLE em si ainda não foi validado num iPhone/Mac real.
+- **iOS**: a API é abstraída pelo Shiny.BluetoothLE e o pacote compila e é publicado para `net11.0-ios`/`net11.0-maccatalyst`, mas o fluxo BLE em si ainda não foi validado num iPhone/Mac real.
 - Acentos são removidos e o CPCL é enviado como ASCII — suficiente para etiquetas em português/latino, mas a codepage configurada na própria impressora (`CP850`/`CP1252`/etc) ainda não é configurável pelo SDK.
 
 ## 📦 Publicação (release)

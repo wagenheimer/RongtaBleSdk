@@ -6,6 +6,10 @@ on:
       - "v*"
   workflow_dispatch:
 
+# The package ships both net10.0 and net11.0 assets.
+env:
+  CelmiNet10: "true"
+
 jobs:
   build-and-publish:
     # Building a *library* for iOS/MacCatalyst/Windows doesn't need a Mac/Xcode or a Windows-only
@@ -23,7 +27,9 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: "10.0.x"
+          dotnet-version: |
+            10.0.x
+            11.0.x
 
       - name: Install MAUI workloads
         run: dotnet workload install maui
